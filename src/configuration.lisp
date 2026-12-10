@@ -578,7 +578,15 @@ otherwise. A built program reads the machine it runs on."
   (setf *configuration* nil
         *default-environment* :production))
 
+;;; UIOP's restore hook runs only when UIOP's own toplevel starts the image
+;;; (UIOP:DUMP-IMAGE, ASDF's PROGRAM-OP). A program saved some other way, as
+;;; Roswell's `ros build' does with SB-EXT:SAVE-LISP-AND-DIE and a toplevel of
+;;; its own, never calls it, and would keep the settings of the machine it was
+;;; built on. SBCL calls SB-EXT:*INIT-HOOKS* whenever a saved core starts,
+;;; whatever its toplevel, so FORGET-ON-RESTORE goes there too. Running it
+;;; twice is harmless.
 (uiop:register-image-restore-hook 'forget-on-restore nil)
+#+sbcl (pushnew 'forget-on-restore sb-ext:*init-hooks*)
 
 ;;; Settings for a while
 

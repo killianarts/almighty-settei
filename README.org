@@ -191,6 +191,9 @@ In an image loaded from source, the first setting read loads them if
 nothing has yet. In a saved image starting up, what was loaded when it was
 saved is forgotten, and reading a setting before =load-settings= is
 =settings-not-loaded=: a built program always reads the machine it runs on.
+This happens through UIOP's image-restore hook and, on SBCL, through
+=sb-ext:*init-hooks*= as well, so it holds however the program was saved:
+=uiop:dump-image=, ASDF's =program-op=, or Roswell's =ros build=.
 
 =reload-settings= reads the environment and =.env= again, keeping the values
 set in this session.

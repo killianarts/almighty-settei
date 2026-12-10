@@ -448,3 +448,10 @@
     (assert-error 'settei:settings-not-loaded (value :t/port))
     (load-with)
     (assert-true (settei:production-p))))
+
+;; Roswell's `ros build' saves with its own toplevel, which never runs UIOP's
+;; restore hook; SBCL runs *init-hooks* whatever the toplevel.
+#+sbcl
+(define-test a-saved-image-forgets-its-settings-whatever-its-toplevel ()
+  (assert-true (member 'almighty-settei/configuration::forget-on-restore
+                       sb-ext:*init-hooks*)))
